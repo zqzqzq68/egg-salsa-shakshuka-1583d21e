@@ -9,13 +9,19 @@ LINE = (
 )
 
 
+def validate(line: str) -> None:
+    """Hold the line to the brief: one plain-text sentence, no links."""
+    if not 1 <= len(line) <= 180:
+        raise ValueError(f"line is {len(line)} characters, cap is 180")
+    if "\n" in line or "http" in line or "#" in line:
+        raise ValueError("line must be a single plain-text sentence")
+
+
 def main() -> None:
-    assert 1 <= len(LINE) <= 180, len(LINE)
-    assert "http" not in LINE and "#" not in LINE
-    out_dir = "/output"
+    validate(LINE)
     try:
-        os.makedirs(out_dir, exist_ok=True)
-        path = os.path.join(out_dir, "entry.txt")
+        os.makedirs("/output", exist_ok=True)
+        path = "/output/entry.txt"
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(LINE)
     except OSError:
